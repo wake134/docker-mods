@@ -2,7 +2,7 @@
 
 FROM scratch
 
-LABEL maintainer="pixelhunter"
+LABEL maintainer="wake"
 
 # copy local files
 COPY root/ /

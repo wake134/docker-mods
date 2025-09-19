@@ -45,9 +45,9 @@ case "$ARCH" in
     ;;
 esac
 
-curl -L -o $SCRIPT_DIR/crowdclient-sabnzbd-linux "https://github.com/pixelhunterX/crowdclient-sabnzbd/releases/latest/download/crowdclient-sabnzbd-linux-$ARCH_DL"
-chmod +x $SCRIPT_DIR/crowdclient-sabnzbd-linux
-echo "[crowdnfo] CrowdClient binary downloaded and made executable at $SCRIPT_DIR/crowdclient-sabnzbd-linux"
+curl -L -o $SCRIPT_DIR/crowdclient-qbittorrent-linux "https://github.com/wake134/crowdclient-qbittorrent/releases/latest/download/crowdclient-qbittorrent-linux-$ARCH_DL"
+chmod +x $SCRIPT_DIR/crowdclient-qbittorrent-linux
+echo "[crowdnfo] CrowdClient binary downloaded and made executable at $SCRIPT_DIR/crowdclient-qbittorrent-linux"
 
 # Run CrowdClient to generate default config - expected to fail with config error
 #!/usr/bin/env bash
@@ -56,7 +56,7 @@ if [ -f "$SCRIPT_DIR/crowdclient-config.json" ]; then
     echo "[crowdnfo] Skipping default config generation, crowdclient-config.json already exists."
 else
     echo "[crowdnfo] Running CrowdClient to generate default configuration..."
-    output=$($SCRIPT_DIR/crowdclient-sabnzbd-linux '' '' '' '' '' '' '0' 2>&1 || true)
+    output=$($SCRIPT_DIR/crowdclient-qbittorrent-linux '' '' '' '' '' '' '' '' '' '' '' '' 2>&1 || true)
     if echo "$output" | grep -q "please update the API key"; then
         echo "[crowdnfo] Default configuration generated successfully (API key configuration required)"
     else
@@ -69,16 +69,16 @@ fi
 # Set proper ownership for the binary
 if [ -n "${PUID:-}" ] && [ -n "${PGID:-}" ]; then
     echo "[crowdnfo] Setting ownership to PUID:PGID ($PUID:$PGID)"
-    chown $PUID:$PGID $SCRIPT_DIR/crowdclient-sabnzbd-linux
+    chown $PUID:$PGID $SCRIPT_DIR/crowdclient-qbittorrent-linux
 else
     # Try to find a non-root user as fallback
     if [ -n "${USER:-}" ] && [ "$USER" != "root" ] && id "$USER" >/dev/null 2>&1; then
         echo "[crowdnfo] PUID/PGID not set, using USER environment variable: $USER"
-        chown $USER:$USER $SCRIPT_DIR/crowdclient-sabnzbd-linux
+        chown $USER:$USER $SCRIPT_DIR/crowdclient-qbittorrent-linux
     else
         # Last resort: use 1000:1000 (common default user ID)
         echo "[crowdnfo] PUID/PGID not set, using default 1000:1000"
-        chown 1000:1000 $SCRIPT_DIR/crowdclient-sabnzbd-linux 2>/dev/null || echo "[crowdnfo] Warning: Could not set ownership to 1000:1000, keeping root"
+        chown 1000:1000 $SCRIPT_DIR/crowdclient-qbittorrent-linux 2>/dev/null || echo "[crowdnfo] Warning: Could not set ownership to 1000:1000, keeping root"
     fi
 fi
 

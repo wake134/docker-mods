@@ -10,9 +10,9 @@ on:
         required: false
 
 env:
-  GITHUB_REPO: "pixelhunterX/docker-mods" #don't modify
-  ENDPOINT: "pixelhunterx/docker-mods" #don't modify
-  BASEIMAGE: "sabnzbd" #replace
+  GITHUB_REPO: "wake134/docker-mods" #don't modify
+  ENDPOINT: "wake134/docker-mods" #don't modify
+  BASEIMAGE: "qbittorrent" #replace
   MODNAME: "crowdclient" #replace
   MOD_VERSION: ${{ inputs.mod_version }} #don't modify
   MULTI_ARCH: "true" #set to false if not needed
